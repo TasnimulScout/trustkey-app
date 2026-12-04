@@ -16,7 +16,7 @@ async function passkeyLogin(){try{
   const email=$('email').value.trim();
   const opts=await api('/p70/passkey/login/options',{method:'POST',body:JSON.stringify({email})});
   if(!window.SimpleWebAuthnBrowser) throw new Error('WebAuthn browser helper did not load. Check internet access or use demo password login.');
-  const assertion=await SimpleWebAuthnBrowser.startAuthentication({optionsJSON:opts.publicKey});
+  const assertion=await SimpleWebAuthnBrowser.startAuthentication(opts.publicKey);
   const d=await api('/p70/passkey/login/verify',{method:'POST',body:JSON.stringify({challenge_id:opts.challenge_id,credential:assertion})});
   me=d.user;showApp();showPage('overview');
 }catch(e){err('authError',e)}}
@@ -58,7 +58,7 @@ async function passkeys(c){
 async function enroll(){try{
  const opts=await api('/p70/passkey/register/options',{method:'POST',body:'{}'});
  if(!window.SimpleWebAuthnBrowser)throw new Error('WebAuthn browser helper unavailable.');
- const credential=await SimpleWebAuthnBrowser.startRegistration({optionsJSON:opts.publicKey});
+ const credential=await SimpleWebAuthnBrowser.startRegistration(opts.publicKey);
  await api('/p70/passkey/register/verify',{method:'POST',body:JSON.stringify({challenge_id:opts.challenge_id,credential})});
  toast('Passkey registered successfully');showPage('passkeys');
  }catch(e){toast(e.message)}}
