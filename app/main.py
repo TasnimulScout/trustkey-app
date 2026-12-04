@@ -45,15 +45,15 @@ def cookie(response, token):
                         secure=ORIGIN.startswith("https://"), max_age=SESSION_HOURS*3600, path="/")
 
 @app.get("/", response_class=HTMLResponse)
-
 def home():
-    @app.get("/sw.js")
+    return (static_dir / "index.html").read_text(encoding="utf-8")
+
+@app.get("/sw.js")
 def service_worker():
     return Response(
         content=(static_dir / "sw.js").read_text(encoding="utf-8"),
         media_type="application/javascript"
     )
-    return (static_dir / "index.html").read_text(encoding="utf-8")
 
 @app.get("/api/health")
 def health():
