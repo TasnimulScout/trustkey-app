@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustKey — Passkey Security</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="auth" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand"><span class="brand-mark">✦</span><span>trustkey</span></div>
+    <p class="eyebrow">PASSKEY & LOGIN RISK MANAGEMENT</p>
+    <h1>Security that starts<br>with your identity.</h1>
+    <p class="muted">Sign in to your organization's secure workspace.</p>
+    <label>Email address</label><input id="email" type="email" value="user@trustkey.local" autocomplete="username">
+    <label>Password <span class="muted">(demo login)</span></label><input id="password" type="password" value="TrustKeyDemo!2026" autocomplete="current-password">
+    <button class="primary full" onclick="login()">Sign in</button>
+    <button class="secondary full" onclick="passkeyLogin()">Sign in with passkey</button>
+    <div class="auth-note">Demo accounts: user@trustkey.local · admin@trustkey.local · reviewer@trustkey.local<br>Demo password: TrustKeyDemo!2026</div>
+    <div id="authError" class="error"></div>
+  </div>
+  <div class="auth-aside"><div class="aside-content"><div class="shield">◈</div><h2>One identity.<br>Stronger trust.</h2><p>Passkey-first authentication, explainable risk signals, and human-controlled recovery in one security workspace.</p><div class="aside-tags"><span>WEBAUTHN</span><span>RISK INTELLIGENCE</span><span>HUMAN REVIEW</span></div></div></div>
+</div>
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">✦</span><span>trustkey</span></div>
+    <div class="workspace"><span class="workspace-dot"></span><div><b>Demo Organization</b><small>SECURITY WORKSPACE</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-page="overview" onclick="showPage('overview')">▦ <span>Overview</span></button>
+    <button class="nav" data-page="passkeys" onclick="showPage('passkeys')">⌑ <span>Passkeys</span></button>
+    <button class="nav" data-page="sessions" onclick="showPage('sessions')">◷ <span>Sessions</span></button>
+    <button class="nav" data-page="risk" onclick="showPage('risk')">⌁ <span>Risk analysis</span></button>
+    <div class="nav-label">IDENTITY OPERATIONS</div>
+    <button class="nav" data-page="recovery" onclick="showPage('recovery')">↺ <span>Recovery requests</span></button>
+    <button class="nav" data-page="links" onclick="showPage('links')">⇄ <span>Account linking</span></button>
+    <button class="nav" data-page="audit" onclick="showPage('audit')">▤ <span>Audit log</span></button>
+    <button class="nav" data-page="policy" onclick="showPage('policy')">⚙ <span>Organization policy</span></button>
+    <div class="sidebar-bottom"><div class="avatar" id="avatar">U</div><div class="profile"><b id="sideName">User</b><small id="sideRole">USER</small></div><button class="logout" onclick="logout()">↗</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="crumb">TrustKey /</span> <b id="pageTitle">Overview</b></div><div class="top-actions"><span class="secure-pill"><i></i> Protected workspace</span><button class="icon-btn" onclick="refresh()">↻</button></div></header>
+    <div id="content" class="content"></div>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@10.0.0/dist/bundle/index.umd.min.js"></script>
+<script src="/static/app.js"></script>
+</body></html>
